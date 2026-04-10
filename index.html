@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>CodeArea | Pro IDE</title>
+ <link rel="stylesheet" href="style.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body oncontextmenu="return false;">
+
+ <div id="contextMenu" class="context-menu">
+ <div id="homeCtx">
+ <div class="menu-item" onclick="menuAction('open')">Open Project</div>
+ <div class="menu-item" onclick="menuAction('duplicate')">Duplicate</div>
+ <div class="menu-item" onclick="homeDownloadZip()">Download ZIP</div>
+ <div class="menu-item" onclick="menuAction('delete')" style="color:#ff4d4d">Delete</div>
+ </div>
+ <div id="editorCtx">
+ <div class="menu-item" onclick="run()">Run Code</div>
+ <div class="menu-item" onclick="toggleAutoRun()">Toggle Auto-Run</div>
+ <div class="menu-item" onclick="downloadAsZip()">Download ZIP</div>
+ <div class="menu-group">
+ <span>Text Size:</span>
+ <div class="btn-group">
+ <button onclick="changeFontSize(2)">+</button>
+ <button onclick="changeFontSize(-2)">-</button>
+ </div>
+ </div>
+ <div class="menu-item" onclick="cycleTheme()">Change Theme</div>
+ </div>
+ </div>
+
+ <div id="saveModal" class="modal">
+ <div class="modal-content">
+ <h3>Project Name</h3>
+ <input type="text" id="newProjName" placeholder="Enter string..." spellcheck="false">
+ <div class="modal-footer">
+ <button onclick="confirmSave()">Save</button>
+ <button onclick="closeModal()">Cancel</button>
+ </div>
+ </div>
+ </div>
+
+ <div id="saveBox" class="save-box">
+ <button class="save-btn" onclick="saveProject()">SAVE</button>
+ </div>
+
+ <div id="home" class="screen active">
+ <div class="logo">CODEAREA</div>
+ <div class="top-actions">
+ <button onclick="newProject()" class="main-btn">+ New Project</button>
+ </div>
+ <div id="projectList" class="project-list"></div>
+ </div>
+
+ <div id="editor" class="screen">
+ <div class="navbar">
+ <button onclick="backHome()">Home</button>
+ <span id="displayTitle" class="title-text"></span>
+ <span id="statusIndicator" class="status-text">Auto-Run: ON</span>
+ </div>
+
+ <div class="editor-grid">
+ <div class="panel">
+ <div class="label">HTML</div>
+ <textarea id="html" spellcheck="false" placeholder="html…"></textarea>
+ </div>
+ <div class="panel">
+ <div class="label">CSS</div>
+ <textarea id="css" spellcheck="false" placeholder="css…"></textarea>
+ </div>
+ <div class="panel">
+ <div class="label">JS</div>
+ <textarea id="js" spellcheck="false" placeholder="js…"></textarea>
+ </div>
+ </div>
+
+ <div class="output-container">
+ <div class="output-main">
+ <iframe id="output"></iframe>
+ </div>
+ <div class="console-panel">
+ <div class="console-header">
+ <span>Terminal Logs</span>
+ <button onclick="clearConsole()">Clear</button>
+ </div>
+ <div id="consoleLogs"></div>
+ </div>
+ </div>
+ </div>
+
+ <script src="script.js"></script>
+</body>
+</html>
+

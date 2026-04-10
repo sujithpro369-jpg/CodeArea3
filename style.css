@@ -1,0 +1,81 @@
+:root {
+    --main: #00ff88;
+    --bg: #000000;
+    --panel: #0a0a0a;
+    --border: #1a1a1a;
+}
+
+body.theme-cyber { --main: #ff00ff; --bg: #050010; }
+body.theme-gold { --main: #ffcc00; --bg: #0d0d0d; }
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background: var(--bg);
+    color: var(--main);
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+.screen { display: none; height: 100vh; width: 100vw; }
+.active { display: block; }
+
+/* HOME COMPONENTS */
+.logo { text-align: center; font-size: 55px; padding: 60px 0 20px 0; letter-spacing: 12px; text-shadow: 0 0 15px var(--main); font-weight: bold; }
+.top-actions { text-align: center; margin-bottom: 40px; }
+.main-btn { background: transparent; border: 1px solid var(--main); color: var(--main); padding: 12px 35px; cursor: pointer; text-transform: uppercase; }
+.main-btn:hover { background: var(--main); color: #000; box-shadow: 0 0 20px var(--main); }
+
+.project-list { padding: 0 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.project-card { border: 1px solid var(--border); padding: 40px 15px; text-align: center; cursor: pointer; background: #050505; transition: 0.2s; }
+.project-card:hover { border-color: var(--main); background: rgba(0, 255, 136, 0.05); }
+
+/* CONTEXT MENU */
+.context-menu { 
+    display: none; 
+    position: fixed; 
+    background: #0d0d0d; 
+    border: 1px solid var(--main); 
+    min-width: 200px; 
+    z-index: 9999999; 
+    box-shadow: 8px 8px 25px rgba(0,0,0,0.9);
+}
+.menu-item { padding: 14px 18px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #111; }
+.menu-item:hover { background: var(--main); color: #000; }
+.menu-group { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-top: 1px solid #222; }
+.btn-group button { background: transparent; border: 1px solid var(--main); color: var(--main); cursor: pointer; padding: 2px 8px; }
+
+/* EDITOR UI */
+.navbar { display: flex; align-items: center; padding: 0 20px; height: 55px; border-bottom: 1px solid var(--border); background: #050505; }
+.navbar button { background: transparent; border: 1px solid var(--main); color: var(--main); cursor: pointer; padding: 6px 18px; margin-right: 20px; }
+.title-text { font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+.status-text { margin-left: auto; font-size: 11px; opacity: 0.7; }
+
+.editor-grid { display: flex; height: 42vh; border-bottom: 2px solid var(--main); }
+.panel { flex: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+.panel .label { background: #111; font-size: 11px; text-align: center; padding: 4px; color: #666; font-weight: bold; }
+textarea { flex: 1; background: var(--panel); color: var(--main); border: none; padding: 15px; resize: none; outline: none; font-size: 14px; line-height: 1.6; }
+
+/* OUTPUT SECTION */
+.output-container { display: flex; height: calc(100vh - 42vh - 55px); background: #ffffff; }
+.output-main { flex: 2; height: 100%; border: none; }
+iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
+
+.console-panel { flex: 1; background: #000000; border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+.console-header { background: #0d0d0d; padding: 8px 15px; display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #111; }
+.console-header button { background: transparent; border: 1px solid #333; color: #888; cursor: pointer; font-size: 10px; }
+#consoleLogs { flex: 1; overflow-y: auto; padding: 12px; color: #777; font-size: 12px; font-family: monospace; }
+.log-line { border-bottom: 1px solid #111; padding: 4px 0; word-break: break-all; }
+
+/* MODALS */
+.save-box { display: none; position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+.save-btn { background: var(--main); color: #000; font-weight: bold; border: none; padding: 18px 45px; cursor: pointer; box-shadow: 0 0 20px var(--main); transition: 0.3s; }
+.save-btn:hover { transform: scale(1.05); }
+
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100000; justify-content: center; align-items: center; }
+.modal-content { background: #050505; border: 1px solid var(--main); padding: 40px; text-align: center; width: 350px; }
+.modal-content input { background: #000; border: 1px solid #222; color: #fff; padding: 12px; width: 100%; margin: 25px 0; outline: none; text-align: center; }
+.modal-footer { display: flex; gap: 15px; }
+.modal-footer button { flex: 1; padding: 12px; background: transparent; border: 1px solid var(--main); color: var(--main); cursor: pointer; transition: 0.2s; }
+.modal-footer button:hover { background: var(--main); color: #000; }
